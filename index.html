@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tablas Travel Connections</title>
+<style>
+  :root{--ink:#132024;--paper:#eef2ef;--card:#fff;--card-border:#dfe6e2;--hero-a:#0f2038;--hero-b:#204169;--gold:#e0a530;--muted:#5b6b66;--dot-off:#d7e0da;--shadow:rgba(19,32,36,.07);--note:#b5651d;--alert-bg:#fdeceb;--alert-border:#e6a3a0;--alert-ink:#8f1f1a;--op-montenegro:#1f8a5f;--op-2go:#d6368f;--op-starhorse:#c23b3b;--op-starlite:#2f6fb3;--op-bangka:#8a5a34;--op-air:#c98a1d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Public Sans',-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  .hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#f2f5f3;padding:40px 28px 34px}
+  .hero-inner{max-width:980px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:7px}
+  .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.9rem,4.6vw,2.7rem);margin:8px 0 2px;line-height:1.08}
+  h1 .islands{color:var(--gold)}
+  .subhead{color:#cdd8d3;font-size:.95rem;max-width:62ch;margin-top:10px}
+  .meta-line{margin-top:12px;font-size:.78rem;color:#a9bab2;display:flex;gap:16px;flex-wrap:wrap}
+  .meta-line strong{color:#f2f5f3;font-weight:600}.meta-line .fixed{color:var(--gold);font-weight:600}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 24px 64px}
+  .alert{background:var(--alert-bg);border:1px solid var(--alert-border);border-left:4px solid var(--op-2go);border-radius:12px;padding:14px 20px;margin-bottom:18px;color:var(--alert-ink);font-size:.85rem;line-height:1.5}
+  .alert-title{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin-bottom:4px}
+  .alert ul{margin:4px 0 0;padding-left:18px}
+  .info{background:var(--card);border:1px solid var(--card-border);border-left:4px solid var(--gold);border-radius:12px;padding:12px 20px;margin-bottom:28px;font-size:.85rem;line-height:1.5}
+  .info b{font-weight:600}
+  .flight-card{background:var(--card);border:1px solid var(--card-border);border-left:4px solid var(--op-air);border-radius:12px;padding:16px 20px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 1px 3px var(--shadow);margin-bottom:18px}
+  .flight-icon{width:38px;height:38px;border-radius:9px;background:var(--op-air);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .flight-icon svg{width:20px;height:20px;fill:#fff}
+  .flight-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .flight-tag{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--op-air);border-radius:999px;padding:2px 8px;display:inline-block;width:fit-content;font-weight:600}
+  .flight-title{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem}
+  .flight-legs{display:flex;flex-wrap:wrap;gap:20px;font-size:.83rem;color:var(--muted)}
+  .flight-legs b{color:var(--ink);font-weight:600}
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .port-card{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:18px 20px 6px;box-shadow:0 1px 3px var(--shadow)}
+  .port-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+  .port-name::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .port-sub{font-size:.72rem;color:var(--muted);margin-bottom:14px}
+  .route{padding:12px 0;border-top:1px dashed var(--card-border)}
+  .route:first-of-type{border-top:none;padding-top:0}
+  .route-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}
+  .dest{font-weight:600;font-size:.98rem}
+  .dest .arrow{color:var(--gold);margin-right:5px;font-family:'IBM Plex Mono',monospace}
+  .time{font-family:'IBM Plex Mono',monospace;font-size:.9rem;font-weight:600;white-space:nowrap;margin-left:auto}
+  .route-mid{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap}
+  .op-badge{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.05em;font-weight:600;color:#fff;border-radius:999px;padding:2px 8px;text-transform:uppercase}
+  .vessel{font-size:.78rem;font-style:italic;color:var(--muted)}
+  .days-row{display:flex;gap:4px;margin-top:7px}
+  .day{width:21px;height:21px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.58rem;font-weight:600;background:var(--dot-off);color:var(--muted)}
+  .day.on{background:var(--gold);color:#241a03}
+  .note{font-size:.74rem;color:var(--note);margin-top:5px}
+  .note.warn{color:var(--alert-ink);font-weight:600}
+  .legend{margin-top:30px;background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:14px 20px;display:flex;flex-wrap:wrap;gap:16px;font-size:.78rem;align-items:center}
+  .legend-item{display:flex;align-items:center;gap:6px}.legend-dot{width:10px;height:10px;border-radius:50%}
+  footer{margin-top:26px;font-size:.76rem;color:var(--muted);line-height:1.6}
+  footer strong{color:var(--ink)}
+  @media (max-width:700px){
+    .hero{padding:28px 18px 24px}.subhead{font-size:1.02rem}.meta-line{font-size:.9rem}
+    .wrap{padding:20px 14px 48px}.info,.alert{font-size:1rem;padding:14px 16px}
+    .flight-legs{font-size:.95rem;gap:10px}.flight-title{font-size:1.3rem}
+    .port-card{padding:18px 16px 6px}.port-name{font-size:1.4rem}.port-sub{font-size:.9rem}
+    .dest{font-size:1.15rem}.board{grid-template-columns:minmax(0,1fr)}
+    .time{font-size:1.1rem;white-space:normal;text-align:right}
+    .op-badge{font-size:.75rem;padding:3px 9px}.vessel{font-size:.92rem}
+    .day{width:34px;height:30px;font-size:.78rem;border-radius:6px}.days-row{gap:5px;margin-top:9px}
+    .note{font-size:.92rem;line-height:1.4;margin-top:7px}.legend{font-size:.95rem}footer{font-size:.88rem}
+  }
+</style></head><body>
+<div class="hero"><div class="hero-inner">
+  <div class="eyebrow">Romblon Province</div>
+  <h1>Getting to and from<br><span class="islands">Tablas, Romblon and Sibuyan</span></h1>
+  <div class="subhead">All ferry, bangka and flight connections in one place: Batangas, Lucena, Caticlan, Roxas, Dumaguit and Clark to the Romblon islands, and back.</div>
+  <div class="meta-line">
+    <span>Verified <strong>Dec 26, 2026</strong></span>
+    <span class="fixed">Sunlight Air Clark to Tablas suspended from Nov 10. Montenegro Roxas - Odiongan only 3x weekly from Nov 23. Starlite Archer Batangas - Odiongan - Caticlan since Dec 24. Starlite no trips Dec 31 and Jan 1, Star Horse no trips Jan 1. New: Starlite Batangas - San Agustin - Dumaguit</span>
+    <span>Schedules can change without notice, confirm with the operator before travel</span>
+  </div>
+</div></div>
+<div class="wrap">
+  <div class="alert"><div class="alert-title">News</div><ul><li>Star Horse: no trips Fri Jan 1</li><li>Starlite Batangas - Roxas City: no trips Thu Dec 31 and Fri Jan 1</li><li>2GO: regular 2x weekly schedule since Dec 26</li><li>Starlite Archer Batangas - Odiongan - Caticlan, 3x weekly since Dec 24</li><li>Montenegro Roxas - Odiongan: only Wed, Fri, Sun since Nov 23</li></ul></div>
+  <div class="info"><b>Vessels alternate daily.</b> On Montenegro, Starlite and Star Horse routes, a ship sails out one day and returns the next, so the vessel name on each direction swaps every day. Departure times stay the same. Both vessels are listed per route.</div>
+  <div class="flight-card" style="border-left-color:var(--op-2go)">
+    <div class="flight-icon" style="background:var(--op-2go)"><svg viewBox="0 0 24 24"><path d="M2.5 19.5l8-3v-6.7L2 6.3V4l8.5 2.7V2.8c0-.7.7-1.3 1.5-1.3s1.5.6 1.5 1.3v3.9L22 4v2.3l-8.5 3.5v6.7l8 3v2l-8-2.2-1.5.8-1.5-.8-8 2.2v-2z"/></svg></div>
+    <div class="flight-body">
+      <span class="flight-tag" style="background:var(--op-2go)">Suspended from Nov 10</span>
+      <div class="flight-title">Sunlight Air: Clark to Tablas (non-stop)</div>
+      <div class="flight-legs"><span><b>Temporarily suspended</b> from Nov 10, 2026 (high operating costs, route review). Restart date not announced. Passengers with bookings are being contacted and helped with rebooking.</span></div>
+    </div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="legend" id="legend"></div>
+  <footer>
+    <strong>Sources:</strong> Sunlight Air inaugural flight schedule; Romblon News Network (Facebook) report of November 8, 2026 on the Sunlight Air suspension; Montenegro Shipping, 2GO Travel, Star Horse Shipping and Starlite Ferries travel advisories dated September 28 to October 14, 2026 (via Panaw Juan Vlogs, Facebook); Starlite Ferries daily trip schedule effective November 9, 2026; 2GO Travel advisories of November 10 and 18, 2026 and 2GO Odiongan Port advisory effective November 27, 2026; Starlite Ferries Batangas - San Agustin - Dumaguit trip schedule of November 18, 2026; Montenegro Lines travel advisory of November 7, 2026 (via Mac Macky Vlogs, Facebook); Montenegro Lines Roxas - Odiongan 3x weekly advisory effective November 23, 2026 (via Panaw Juan, Facebook); Starlite Ferries holiday cancelled trips advisory of December 10, 2026 (via Panaw Juan, Facebook); no-trip notice of December 23, 2026 for Montenegro, Star Horse and Starlite; Starlite Ferries Batangas - Odiongan - Caticlan trip schedule effective December 24, 2026 (Chelsea Travel, Facebook); Romblon News Network (Facebook) report of December 23, 2026 on the 2GO regular schedule from December 26; prior known timetables for routes not covered by a recent advisory.<br>
+    Multi-stop sailings show every port call for that voyage. San Agustin is on Tablas (northeast coast). Bangka means small outrigger boat. Always double-check locally. Looc has no active sailings right now and has been removed from this schedule.
+  </footer>
+</div>
+<script>
+  const DAYLBL=['Mo','Tu','We','Th','Fr','Sa','Su'];const ALL=[0,1,2,3,4,5,6];const ALT='Vessel alternates daily';
+  const OP={montenegro:{label:'Montenegro',cls:'op-montenegro'},twogo:{label:'2GO',cls:'op-2go'},starhorse:{label:'Star Horse',cls:'op-starhorse'},starlite:{label:'Starlite',cls:'op-starlite'},bangka:{label:'Bangka',cls:'op-bangka'}};
+  const DATA=[
+    {port:'Batangas',sub:'Departures from Batangas',routes:[
+      {to:'Odiongan',op:'twogo',vessel:'MV St. Ignatius of Loyola',days:[3,5],time:'9:00 PM'},
+      {to:'Odiongan',op:'montenegro',vessel:'MV Santa Faustina / MV Reina Del Rosario',days:ALL,time:'5:00 PM',note:ALT},
+      {to:'Roxas City via Romblon and Magdiwang (Sibuyan)',op:'starlite',vessel:'MV Starlite Stella Maris / MV Starlite Resilience',days:ALL,time:'3:00 PM',warn:'No trips Dec 31 and Jan 1',note:ALT+'. Daily from Nov 9. Romblon 2:00 AM, Magdiwang 5:00 AM (next day)'},
+      {to:'San Agustin (Tablas), continues to Dumaguit (Aklan)',op:'starlite',vessel:'MV Starlite Pioneer',days:[0,2,4],time:'2:00 PM',note:'New route per Nov 18 advisory. Arrives San Agustin 12:00 midnight'},
+      {to:'Odiongan',op:'starlite',vessel:'MV Starlite Archer',days:[1,3,5],time:'1:00 PM',note:'New from Dec 24, 3x weekly'}]},
+    {port:'Lucena',sub:'Departures from Lucena',routes:[
+      {to:'Romblon (San Agustin)',op:'montenegro',vessel:'MV Maria Oliva / MV Maria Xenia',days:ALL,time:'4:00 PM',note:ALT},
+      {to:'Sibuyan (San Agustin)',op:'starhorse',vessel:'MV Starhorse IX / MV Starhorse XI',days:ALL,time:'4:00 PM',warn:'No trips Jan 1',note:ALT}]},
+    {port:'Caticlan',sub:'Departures from Caticlan',routes:[
+      {to:'Odiongan',op:'twogo',vessel:'MV St. Ignatius of Loyola',days:[4,6],time:'2:00 PM'},
+      {to:'Odiongan',op:'starlite',vessel:'MV Starlite Archer',days:[2,4,6],time:'1:00 PM',note:'New from Dec 24, 3x weekly'},
+      {to:'Santa Fe',op:'bangka',days:ALL,time:'8:00 AM / 9:00 AM / 2:30 PM / 3:00 PM'}]},
+    {port:'Roxas',sub:'Departures from Roxas',routes:[
+      {to:'Odiongan',op:'montenegro',vessel:'MV Maria Ursula',days:[2,4,6],time:'10:00 AM',note:'3x weekly from Nov 23'},
+      {to:'Batangas via Magdiwang (Sibuyan) and Romblon',op:'starlite',vessel:'MV Starlite Resilience / MV Starlite Stella Maris',days:ALL,time:'1:00 PM',warn:'No trips Dec 31 and Jan 1',note:ALT+'. Daily from Nov 9. Magdiwang 7:00 PM, Romblon 10:00 PM'}]},
+    {port:'Odiongan',sub:'Departures from Odiongan, Tablas main gateway',routes:[
+      {to:'Batangas',op:'twogo',vessel:'MV St. Ignatius of Loyola',days:[4,6],time:'7:00 PM'},
+      {to:'Batangas',op:'montenegro',vessel:'MV Reina Del Rosario / MV Santa Faustina',days:ALL,time:'5:00 PM',note:ALT},
+      {to:'Batangas',op:'starlite',vessel:'MV Starlite Archer',days:[2,4,6],time:'6:00 PM',note:'New from Dec 24, 3x weekly'},
+      {to:'Caticlan',op:'starlite',vessel:'MV Starlite Archer',days:[2,4,6],time:'12:15 AM',note:'New from Dec 24, 3x weekly. Leaves just after midnight'},
+      {to:'Caticlan',op:'twogo',vessel:'MV St. Ignatius of Loyola',days:[4,6],time:'8:00 AM'},
+      {to:'Roxas',op:'montenegro',vessel:'MV Maria Ursula',days:[2,4,6],time:'2:00 PM',note:'3x weekly from Nov 23'}]},
+    {port:'Santa Fe',sub:'Departures from Santa Fe, Tablas',routes:[{to:'Caticlan',op:'bangka',days:ALL,time:'5:00 AM / 7:00 AM / 1:00 PM'}]},
+    {port:'San Agustin',sub:'Departures from San Agustin, Tablas',routes:[
+      {to:'Romblon',op:'montenegro',vessel:'MV Maria Xenia / MV Maria Oliva',days:ALL,time:'4:00 AM',note:'Per Nov 7 advisory 4:00 AM (earlier listed 6:00 AM). Boat left Lucena 4:00 PM the day before'},
+      {to:'Romblon',op:'bangka',days:ALL,time:'8:00 AM / 1:00 PM'},
+      {to:'Lucena',op:'starhorse',vessel:'MV Starhorse XI / MV Starhorse IX',days:ALL,time:'3:00 PM',warn:'No trips Jan 1',note:ALT+'. Same voyage calls Sibuyan 10:00 AM and Romblon 12:00 PM'},
+      {to:'Lucena',op:'montenegro',vessel:'MV Maria Xenia / MV Maria Oliva / MV Reina Timotea',days:ALL,time:'3:00 PM',note:ALT+'. Same voyage calls Romblon 12:00 PM'},
+      {to:'Dumaguit (Aklan)',op:'starlite',vessel:'MV Starlite Pioneer',days:[1,3,5],time:'1:00 AM',note:'New route per Nov 18 advisory. Arrives Dumaguit 8:00 AM. Boat left Batangas 2:00 PM the day before'},
+      {to:'Batangas',op:'starlite',vessel:'MV Starlite Pioneer',days:[1,3,5],time:'6:00 PM',note:'New route per Nov 18 advisory. Arrives Batangas 4:00 AM next day. Coming from Dumaguit 10:00 AM'}]},
+    {port:'Romblon',sub:'Departures from Romblon',routes:[
+      {to:'San Agustin',op:'bangka',days:ALL,time:'8:00 AM / 1:00 PM'},
+      {to:'Lucena (via San Agustin)',op:'starhorse',vessel:'MV Starhorse XI / MV Starhorse IX',days:ALL,time:'12:00 PM',warn:'No trips Jan 1',note:ALT+'. Continues San Agustin 3:00 PM'},
+      {to:'Lucena (via San Agustin)',op:'montenegro',vessel:'MV Maria Xenia / MV Maria Oliva / MV Reina Timotea',days:ALL,time:'12:00 PM',note:ALT+'. Continues San Agustin 3:00 PM'},
+      {to:'Magdiwang (Sibuyan) and Roxas City',op:'starlite',vessel:'MV Starlite Stella Maris / MV Starlite Resilience',days:ALL,time:'2:00 AM',note:ALT+'. Daily from Nov 9. Boat left Batangas 3:00 PM the day before. Magdiwang 5:00 AM'},
+      {to:'Batangas',op:'starlite',vessel:'MV Starlite Resilience / MV Starlite Stella Maris',days:ALL,time:'10:00 PM',note:ALT+'. Daily from Nov 9. Coming from Sibuyan 7:00 PM'}]},
+    {port:'Sibuyan',sub:'Departures from Sibuyan',routes:[
+      {to:'Lucena (via Romblon and San Agustin)',op:'starhorse',vessel:'MV Starhorse XI / MV Starhorse IX',days:ALL,time:'10:00 AM',warn:'No trips Jan 1',note:ALT+'. Romblon 12:00 PM, San Agustin 3:00 PM'},
+      {to:'Roxas City, Capiz',op:'starlite',vessel:'MV Starlite Stella Maris / MV Starlite Resilience',days:ALL,time:'5:00 AM',note:ALT+'. Daily from Nov 9. Boat left Batangas 3:00 PM and Romblon 2:00 AM'},
+      {to:'Batangas (via Romblon)',op:'starlite',vessel:'MV Starlite Resilience / MV Starlite Stella Maris',days:ALL,time:'7:00 PM',note:ALT+'. Daily from Nov 9. Romblon 10:00 PM'}]},
+    {port:'Dumaguit',sub:'Departures from Dumaguit, Aklan',routes:[
+      {to:'San Agustin (Tablas)',op:'starlite',vessel:'MV Starlite Pioneer',days:[1,3,5],time:'10:00 AM',note:'New route per Nov 18 advisory. Arrives San Agustin 5:00 PM'}]}
+  ];
+  const board=document.getElementById('board');
+  for(const s of DATA){
+    const card=document.createElement('div');card.className='port-card';
+    card.innerHTML='<div class="port-name"></div><div class="port-sub"></div>';
+    card.children[0].textContent=s.port;card.children[1].textContent=s.sub;
+    for(const r of s.routes){
+      const row=document.createElement('div');row.className='route';
+      const top=document.createElement('div');top.className='route-top';
+      const dest=document.createElement('div');dest.className='dest';
+      dest.innerHTML='<span class="arrow">&gt; </span>';dest.appendChild(document.createTextNode(r.to));
+      const t=document.createElement('div');t.className='time';t.textContent=r.time;
+      top.appendChild(dest);top.appendChild(t);row.appendChild(top);
+      const mid=document.createElement('div');mid.className='route-mid';
+      const b=document.createElement('span');b.className='op-badge';b.style.background='var(--'+OP[r.op].cls+')';b.textContent=OP[r.op].label;mid.appendChild(b);
+      if(r.vessel){const v=document.createElement('span');v.className='vessel';v.textContent=r.vessel;mid.appendChild(v);}
+      row.appendChild(mid);
+      const dr=document.createElement('div');dr.className='days-row';
+      DAYLBL.forEach((l,i)=>{const d=document.createElement('div');d.className='day'+(r.days.includes(i)?' on':'');d.textContent=l;dr.appendChild(d);});
+      row.appendChild(dr);
+      if(r.warn){const w=document.createElement('div');w.className='note warn';w.textContent=r.warn;row.appendChild(w);}
+      if(r.note){const n=document.createElement('div');n.className='note';n.textContent=r.note;row.appendChild(n);}
+      card.appendChild(row);
+    }
+    board.appendChild(card);
+  }
+  const lg=document.getElementById('legend');
+  [['Montenegro Lines','--op-montenegro'],['2GO Travel','--op-2go'],['Star Horse Shipping','--op-starhorse'],['Starlite Ferries','--op-starlite'],['Bangka (outrigger)','--op-bangka'],['Sunlight Air','--op-air']].forEach(([l,v])=>{
+    const e=document.createElement('div');e.className='legend-item';
+    const d=document.createElement('span');d.className='legend-dot';d.style.background='var('+v+')';
+    e.appendChild(d);e.appendChild(document.createTextNode(l));lg.appendChild(e);});
+</script></body></html>
